@@ -26,6 +26,19 @@ body {
   letter-spacing: 1.6px;
   cursor: pointer;
   text-transform: uppercase;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background-color: #274160;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(52, 84, 122, 0.35);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(52, 84, 122, 0.2);
 }
 
 .container {
@@ -51,15 +64,35 @@ body {
 }
 
 .header__nav-link {
+  position: relative;
   text-transform: uppercase;
   color: var(--text-dark-color);
   letter-spacing: 1.6px;
   text-decoration: none;
+  padding-bottom: 4px;
+  transition: color 0.3s ease;
+}
+
+.header__nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+.header__nav-link:hover::after,
+.header__nav-link:focus::after,
+.header__nav-link--active::after {
+  width: 100%;
 }
 
 .header__nav-link:hover,
 .header__nav-link:focus {
-  text-decoration: underline;
+  color: var(--accent-color);
 }
 
 .header__nav-link.header__nav-link--active {
@@ -219,4 +252,192 @@ body {
 .footer__description {
   margin: 0;
   font-size: 13px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 0px;
+  height: 0px;
+  margin: -1px;
+  border: 0;
+  padding: 0;
+  white-space: nowrap;
+  clip-path: inset(100%);
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+@media screen and (max-width: 1200px) {
+  :root {
+    --container-size: 900px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  :root {
+    --container-size: 600px;
+  }
+
+  .projects__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .header {
+    position: relative;
+  }
+
+  .header__nav-list {
+    position: fixed;
+    top: 0;
+    right: -100%; /* прячем справа за экраном */
+    width: 75%;
+    max-width: 320px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    z-index: 9;
+
+    background-color: var(--text-color);
+    border-radius: 20px 0 0 20px;
+    transition: right 0.4s ease;
+  }
+
+  .header__nav-link {
+    font-size: 18px;
+    position: relative;
+    padding-bottom: 4px;
+  }
+
+  .header__nav-link--active {
+    border-bottom: 2px solid currentColor;
+  }
+
+  .menu-toggle {
+    display: block;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+    width: 30px;
+    height: 18px;
+  }
+
+  .menu-toggle span {
+    display: block;
+    position: absolute;
+    right: 0;
+    height: 3px;
+    border-radius: 3px;
+    background-color: var(--text-dark-color);
+    transition: 0.3s ease;
+  }
+
+  /* Полоски разной длины (лесенкой) */
+  .menu-toggle span:nth-child(1) {
+    top: 0;
+    width: 30px;
+  }
+
+  .menu-toggle span:nth-child(2) {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+  }
+
+  .menu-toggle span:nth-child(3) {
+    bottom: 0;
+    width: 15px;
+  }
+
+  /* --- Открытое состояние --- */
+
+  #nav-toggle:checked ~ .header__nav-list {
+    right: 0; /* выезжает справа */
+  }
+
+  /* Собираем полоски в аккуратный крестик */
+  #nav-toggle:checked ~ .menu-toggle span:nth-child(1) {
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  #nav-toggle:checked ~ .menu-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+
+  #nav-toggle:checked ~ .menu-toggle span:nth-child(3) {
+    top: 50%;
+    width: 30px;
+    transform: translateY(-50%) rotate(-45deg);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  :root {
+    --container-size: 350px;
+  }
+
+  .header {
+    padding-top: 40px;
+  }
+
+  .hero {
+    padding-top: 80px;
+    padding-bottom: 100px;
+  }
+
+  .work {
+    padding-top: 80px;
+    padding-bottom: 50px;
+    gap: 25px;
+  }
+
+  .work__video-preview {
+    height: 240px;
+  }
+  .projects__list {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .hero__title {
+    font-size: clamp(32px, 4vw, 48px);
+    margin-bottom: 25px;
+  }
+
+  .hero__description {
+    margin-bottom: 25px;
+  }
+
+  .about,
+  .projects {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+
+  .about__title,
+  .projects__title,
+  .work__title {
+    font-size: 26px;
+    margin-bottom: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
