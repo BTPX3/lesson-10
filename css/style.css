@@ -67,7 +67,7 @@ body {
   color: var(--accent-color);
 }
 
-.hero__section {
+.hero {
   padding-top: 260px;
   padding-bottom: 140px;
 }
@@ -87,14 +87,14 @@ body {
   margin: 0 0 60px 0;
 }
 
-.about__section {
+.about {
   padding-top: 110px;
   padding-bottom: 100px;
   background: var(--white-color);
   text-align: center;
 }
 
-.work__section {
+.work {
   padding-top: 100px;
   padding-bottom: 100px;
   text-align: center;
@@ -145,11 +145,19 @@ body {
   margin: 0;
 }
 
-.projects__section {
+.projects {
   padding-top: 100px;
   padding-bottom: 100px;
   background: var(--accent-color);
   color: var(--white-color);
+}
+
+.projects__title {
+  color: var(--white-color);
+  margin: 0 0 50px;
+  font-size: 32px;
+  font-weight: 500;
+  text-align: center;
 }
 
 .projects__list {
